@@ -7,9 +7,9 @@
     "notes": "nodemon ./index.js localhost:8000"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "author": "Guilherme Henn",
+  "license": "MIT",
+  "description": "Note-taking web app with Node.js, Express, Handlebars and MongoDB",
   "dependencies": {
     "body-parser": "^1.20.2",
     "express": "^4.19.2",
