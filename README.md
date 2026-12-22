@@ -1,47 +1,59 @@
 # Notes
-An application made to manage tasks
 
-## Technologies used
-- Node.js v22.4.1
-- Bootstrap v5.3.3
-- Handlebars v10.8.1
-- MongoDB v7.0.11
+Note-taking web app built with Node.js, Express, Handlebars and MongoDB: create, read, edit and delete notes. Back-end study project from August 2024.
 
-## Environment settings
-1. Install Node.js
-```bash
-# Install NVM (Node Version Manager)
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
-```
-```bash
-# Install Node.js
-nvm install 22.4.1
-```
+## Built with
 
-2. Install MongoDB
+- Node.js 22 and Express 4
+- Handlebars views (express-handlebars)
+- MongoDB, through the official Node.js driver
+- Bootstrap 5.3, loaded from a CDN
+- nodemon, to restart the server on every change
 
-  Install according to your system following the official documentation:
-  https://www.mongodb.com/docs/manual/installation/
+## What it does
 
-3. Clone the project
-```bash
-git clone https://github.com/GuilhermeHenn/notes.git
-```
+| Route | Action |
+| --- | --- |
+| `GET /` | Home page with the list of notes |
+| `GET /notes` | Form to create a note |
+| `GET /notes/:id` | Shows one note |
+| `GET /notes/edit/:id` | Form to edit a note |
+| `POST /notes` | Creates a note |
+| `POST /notes/update` | Saves the changes to a note |
+| `POST /notes/delete` | Deletes a note |
 
-## Run Notes
-1. Initialize MongoDB
-```bash
-systemctl start mongod
-```
+## Run locally
 
-2. Install dependencies
-```bash
-npm install body-parser express express-handlebars nodemon
-```
+1. Install Node.js 22. With [nvm](https://github.com/nvm-sh/nvm):
 
-3. Run the project
-```bash
-npm run notes
-```
+   ```bash
+   nvm install 22
+   ```
 
-Afterwards, just access localhost:8000 in your browser.
+2. Install MongoDB Community Server by following the [official guide](https://www.mongodb.com/docs/manual/installation/) for your system, and start it:
+
+   ```bash
+   sudo systemctl start mongod
+   ```
+
+3. Clone the project and install the dependencies:
+
+   ```bash
+   git clone https://github.com/guilhermehenn/notes.git
+   cd notes
+   npm install
+   ```
+
+4. Start the app:
+
+   ```bash
+   npm run notes
+   ```
+
+5. Open <http://localhost:8000> in your browser.
+
+The app connects to `mongodb://localhost:27017/notesDb`, set in `db/connection.js`.
+
+## License
+
+[MIT](LICENSE)
